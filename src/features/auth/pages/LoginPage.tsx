@@ -59,20 +59,15 @@ function LoginPage() {
             });
 
             if (userRole === "ADMIN") {
-                navigate("/admin/dashboard", {
-                    replace: true,
-                });
+                navigate("/admin/dashboard", { replace: true });
             } else if (userRole === "STUDENT") {
-                navigate("/student/dashboard", {
-                    replace: true,
-                });
+                navigate("/student/dashboard", { replace: true });
             } else {
                 enqueueSnackbar(
                     `Unknown user role: ${response.role}`,
                     { variant: "error" }
                 );
             }
-
         } catch (error: any) {
             console.error("Login error:", error);
 
@@ -80,10 +75,7 @@ function LoginPage() {
                 error.response?.data?.message ||
                 "Invalid username or password.";
 
-            enqueueSnackbar(message, {
-                variant: "error",
-            });
-
+            enqueueSnackbar(message, { variant: "error" });
         } finally {
             setLoading(false);
         }
@@ -114,12 +106,13 @@ function LoginPage() {
     return (
         <Box
             sx={{
-                height: "100vh",
-                width: "100vw",
+                position: "fixed",
+                inset: 0,
+                width: "100%",
+                height: "100%",
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "center",
-                position: "relative",
                 overflow: "hidden",
                 background:
                     "radial-gradient(circle at 15% 20%, #1E3A5F 0%, #0B1B2B 45%, #060D14 100%)",
@@ -127,26 +120,28 @@ function LoginPage() {
                 "&::before": {
                     content: '""',
                     position: "absolute",
-                    width: 380,
-                    height: 380,
+                    width: 320,
+                    height: 320,
                     borderRadius: "50%",
                     background:
                         "radial-gradient(circle, rgba(101,214,162,0.22) 0%, transparent 70%)",
-                    top: -140,
-                    right: -100,
+                    top: -120,
+                    right: -90,
                     filter: "blur(20px)",
+                    pointerEvents: "none",
                 },
                 "&::after": {
                     content: '""',
                     position: "absolute",
-                    width: 300,
-                    height: 300,
+                    width: 260,
+                    height: 260,
                     borderRadius: "50%",
                     background:
                         "radial-gradient(circle, rgba(59,130,246,0.25) 0%, transparent 70%)",
-                    bottom: -120,
-                    left: -90,
+                    bottom: -110,
+                    left: -80,
                     filter: "blur(20px)",
+                    pointerEvents: "none",
                 },
             }}
         >
@@ -155,30 +150,26 @@ function LoginPage() {
                     position: "relative",
                     zIndex: 1,
                     width: "100%",
-                    maxWidth: 820,
-                    maxHeight: "90vh",
+                    maxWidth: 640,
                     display: "flex",
                     flexDirection: { xs: "column", md: "row" },
-                    overflow: "auto",
-                    borderRadius: 3,
+                    borderRadius: 2.5,
                     background: "rgba(255,255,255,0.06)",
                     backdropFilter: "blur(24px)",
                     border: "1px solid rgba(255,255,255,0.12)",
                     boxShadow:
-                        "0 24px 60px rgba(0,0,0,0.45), inset 0 1px 0 rgba(255,255,255,0.08)",
-                    "&::-webkit-scrollbar": { display: "none" },
-                    scrollbarWidth: "none",
+                        "0 18px 48px rgba(0,0,0,0.45), inset 0 1px 0 rgba(255,255,255,0.08)",
                 }}
             >
                 {/* LEFT SIDE — Brand / Features */}
                 <Box
                     sx={{
-                        width: { xs: "100%", md: "50%" },
+                        width: { xs: "100%", md: "48%" },
                         position: "relative",
                         background:
                             "linear-gradient(150deg, #0F2740 0%, #173B67 45%, #1F5A8C 100%)",
                         color: "white",
-                        padding: { xs: 3, md: 3.5 },
+                        padding: { xs: 2, md: 2.2 },
                         display: "flex",
                         flexDirection: "column",
                         justifyContent: "center",
@@ -189,7 +180,7 @@ function LoginPage() {
                             inset: 0,
                             backgroundImage:
                                 "linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px)",
-                            backgroundSize: "28px 28px",
+                            backgroundSize: "22px 22px",
                             opacity: 0.6,
                         },
                     }}
@@ -200,24 +191,25 @@ function LoginPage() {
                                 display: "inline-flex",
                                 alignItems: "center",
                                 justifyContent: "center",
-                                width: 44,
-                                height: 44,
-                                borderRadius: 2,
-                                mb: 1.5,
+                                width: 32,
+                                height: 32,
+                                borderRadius: 1.5,
+                                mb: 0.8,
                                 background:
                                     "linear-gradient(135deg, rgba(101,214,162,0.25), rgba(59,130,246,0.25))",
                                 border: "1px solid rgba(255,255,255,0.2)",
                             }}
                         >
-                            <SchoolOutlined sx={{ fontSize: 24 }} />
+                            <SchoolOutlined sx={{ fontSize: 18 }} />
                         </Box>
 
                         <Typography
-                            variant="h6"
+                            variant="subtitle1"
                             sx={{
                                 fontWeight: 800,
-                                mb: 1,
+                                mb: 0.6,
                                 lineHeight: 1.2,
+                                fontSize: 14,
                                 background:
                                     "linear-gradient(90deg, #FFFFFF 0%, #B8E6FF 100%)",
                                 WebkitBackgroundClip: "text",
@@ -230,37 +222,36 @@ function LoginPage() {
                         <Typography
                             sx={{
                                 color: "#C9DCEC",
-                                lineHeight: 1.5,
-                                mb: 2,
-                                fontSize: 12.5,
+                                lineHeight: 1.4,
+                                mb: 1.2,
+                                fontSize: 11,
                             }}
                         >
                             A digital examination platform designed to simplify
                             examination management, improve efficiency and provide
-                            a reliable assessment experience for students and
-                            administrators.
+                            a reliable assessment experience.
                         </Typography>
 
                         <Box
                             sx={{
                                 display: "flex",
                                 flexDirection: "column",
-                                gap: 1.2,
+                                gap: 0.7,
                             }}
                         >
                             {[
                                 {
-                                    icon: <CheckCircleOutlined fontSize="small" />,
+                                    icon: <CheckCircleOutlined sx={{ fontSize: 14 }} />,
                                     title: "Easy Examination Management",
                                     desc: "Create, organize and manage examinations easily.",
                                 },
                                 {
-                                    icon: <TimerOutlined fontSize="small" />,
+                                    icon: <TimerOutlined sx={{ fontSize: 14 }} />,
                                     title: "Timed Online Exams",
                                     desc: "Allow students to complete exams within a set time.",
                                 },
                                 {
-                                    icon: <AssessmentOutlined fontSize="small" />,
+                                    icon: <AssessmentOutlined sx={{ fontSize: 14 }} />,
                                     title: "Automatic Results",
                                     desc: "Calculate scores and provide examination results.",
                                 },
@@ -269,14 +260,14 @@ function LoginPage() {
                                     key={item.title}
                                     sx={{
                                         display: "flex",
-                                        gap: 1.2,
+                                        gap: 0.8,
                                         alignItems: "flex-start",
                                     }}
                                 >
                                     <Box
                                         sx={{
                                             color: "#65D6A2",
-                                            mt: 0.2,
+                                            mt: 0.1,
                                             display: "flex",
                                         }}
                                     >
@@ -287,7 +278,7 @@ function LoginPage() {
                                         <Typography
                                             sx={{
                                                 fontWeight: 700,
-                                                fontSize: 12.5,
+                                                fontSize: 11,
                                             }}
                                         >
                                             {item.title}
@@ -297,8 +288,8 @@ function LoginPage() {
                                             variant="body2"
                                             sx={{
                                                 color: "#B8CDE2",
-                                                fontSize: 11.5,
-                                                mt: 0.1,
+                                                fontSize: 10,
+                                                mt: 0.05,
                                             }}
                                         >
                                             {item.desc}
@@ -312,9 +303,9 @@ function LoginPage() {
                             variant="caption"
                             sx={{
                                 color: "#8AA5BF",
-                                mt: 2,
+                                mt: 1.2,
                                 display: "block",
-                                fontSize: 10.5,
+                                fontSize: 9,
                             }}
                         >
                             © 2026 Online Examination System. All rights reserved.
@@ -325,11 +316,11 @@ function LoginPage() {
                 {/* RIGHT SIDE — Login Form */}
                 <Box
                     sx={{
-                        width: { xs: "100%", md: "50%" },
+                        width: { xs: "100%", md: "52%" },
                         display: "flex",
                         alignItems: "center",
                         justifyContent: "center",
-                        padding: { xs: 3, md: 3.5 },
+                        padding: { xs: 2, md: 2.2 },
                         background:
                             "linear-gradient(180deg, rgba(255,255,255,0.97) 0%, rgba(245,248,252,0.97) 100%)",
                     }}
@@ -337,17 +328,18 @@ function LoginPage() {
                     <CardContent
                         sx={{
                             width: "100%",
-                            maxWidth: 320,
+                            maxWidth: 280,
                             p: 0,
                         }}
                     >
                         <Typography
-                            variant="h6"
+                            variant="subtitle1"
                             sx={{
                                 fontWeight: 800,
                                 color: "#0F2740",
-                                mb: 0.5,
+                                mb: 0.2,
                                 letterSpacing: -0.5,
+                                fontSize: 14,
                             }}
                         >
                             Welcome Back
@@ -355,28 +347,18 @@ function LoginPage() {
 
                         <Typography
                             color="text.secondary"
-                            sx={{ mb: 2, fontSize: 13 }}
+                            sx={{ mb: 1.2, fontSize: 11 }}
                         >
                             Please sign in to continue to your account.
                         </Typography>
 
-                        <Divider sx={{ mb: 2, borderColor: "rgba(0,0,0,0.08)" }} />
+                        <Divider sx={{ mb: 1.2, borderColor: "rgba(0,0,0,0.08)" }} />
 
                         <Box component="form" onSubmit={handleLogin}>
-                            <Typography
-                                sx={{
-                                    fontWeight: 700,
-                                    fontSize: 12.5,
-                                    color: "#1F3A5F",
-                                    mb: 0.8,
-                                }}
-                            >
-                                Username
-                            </Typography>
-
                             <TextField
                                 fullWidth
                                 size="small"
+                                label="Username"
                                 placeholder="Enter your username"
                                 value={username}
                                 onChange={(event) =>
@@ -384,7 +366,7 @@ function LoginPage() {
                                 }
                                 required
                                 margin="normal"
-                                sx={inputSx}
+                                sx={{ ...inputSx, mb: 1 }}
                                 slotProps={{
                                     input: {
                                         startAdornment: (
@@ -392,7 +374,7 @@ function LoginPage() {
                                                 <PersonOutlined
                                                     sx={{
                                                         color: "#5A7BA0",
-                                                        fontSize: 18,
+                                                        fontSize: 15,
                                                     }}
                                                 />
                                             </InputAdornment>
@@ -401,21 +383,10 @@ function LoginPage() {
                                 }}
                             />
 
-                            <Typography
-                                sx={{
-                                    fontWeight: 700,
-                                    fontSize: 12.5,
-                                    color: "#1F3A5F",
-                                    mb: 0.8,
-                                    mt: 2,
-                                }}
-                            >
-                                Password
-                            </Typography>
-
                             <TextField
                                 fullWidth
                                 size="small"
+                                label="Password"
                                 type="password"
                                 placeholder="Enter your password"
                                 value={password}
@@ -424,7 +395,7 @@ function LoginPage() {
                                 }
                                 required
                                 margin="normal"
-                                sx={inputSx}
+                                sx={{ ...inputSx, mb: 1 }}
                                 slotProps={{
                                     input: {
                                         startAdornment: (
@@ -432,7 +403,7 @@ function LoginPage() {
                                                 <LockOutlined
                                                     sx={{
                                                         color: "#5A7BA0",
-                                                        fontSize: 18,
+                                                        fontSize: 15,
                                                     }}
                                                 />
                                             </InputAdornment>
@@ -445,7 +416,7 @@ function LoginPage() {
                                 type="submit"
                                 fullWidth
                                 variant="contained"
-                                size="medium"
+                                size="small"
                                 disabled={loading}
                                 endIcon={
                                     !loading && (
@@ -453,28 +424,28 @@ function LoginPage() {
                                             sx={{
                                                 transition:
                                                     "transform 0.25s ease",
-                                                fontSize: 18,
+                                                fontSize: 15,
                                             }}
                                         />
                                     )
                                 }
                                 sx={{
-                                    mt: 2.5,
-                                    py: 1,
+                                    mt: 1.5,
+                                    py: 0.7,
                                     borderRadius: 2,
                                     fontWeight: 700,
-                                    fontSize: 13.5,
+                                    fontSize: 12,
                                     textTransform: "none",
                                     background:
                                         "linear-gradient(135deg, #173B67 0%, #1F5A8C 100%)",
                                     boxShadow:
-                                        "0 8px 24px rgba(23,59,103,0.30)",
+                                        "0 6px 20px rgba(23,59,103,0.30)",
                                     transition: "all 0.25s ease",
                                     "&:hover": {
                                         background:
                                             "linear-gradient(135deg, #0F2740 0%, #173B67 100%)",
                                         boxShadow:
-                                            "0 12px 30px rgba(23,59,103,0.40)",
+                                            "0 10px 26px rgba(23,59,103,0.40)",
                                         transform: "translateY(-1px)",
                                         "& .MuiButton-endIcon svg": {
                                             transform: "translateX(4px)",
@@ -496,8 +467,8 @@ function LoginPage() {
                         <Typography
                             sx={{
                                 textAlign: "center",
-                                mt: 2.5,
-                                fontSize: 12.5,
+                                mt: 1.5,
+                                fontSize: 11,
                             }}
                             color="text.secondary"
                         >

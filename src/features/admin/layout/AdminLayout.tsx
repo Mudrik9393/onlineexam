@@ -1,5 +1,6 @@
 
 import { useState } from "react";
+
 import {
     AppBar,
     Box,
@@ -11,7 +12,15 @@ import {
     Toolbar,
     Typography,
     Divider,
+    IconButton,
+    Tooltip,
 } from "@mui/material";
+
+import {
+    ShieldOutlined,
+    KeyOutlined,
+    LogoutOutlined,
+} from "@mui/icons-material";
 
 import { Outlet, useNavigate, useLocation } from "react-router-dom";
 
@@ -32,25 +41,30 @@ function AdminLayout() {
 
     const [mobileOpen, setMobileOpen] = useState(false);
 
-    const username = localStorage.getItem("username") || "Administrator";
-
     const handleLogout = () => {
         localStorage.removeItem("token");
         localStorage.removeItem("username");
         localStorage.removeItem("role");
+        localStorage.removeItem("userId");
 
-        navigate("/login");
+        navigate("/login", { replace: true });
     };
 
     const sidebarContent = (
-        <Box sx={{ height: "100%", backgroundColor: "#102A4C", color: "white" }}>
+        <Box
+            sx={{
+                height: "100%",
+                backgroundColor: "#102A4C",
+                color: "white",
+            }}
+        >
             <Box sx={{ p: 3 }}>
                 <Typography
-    variant="h6"
-    sx={{ fontWeight: "bold" }}
->
-    ONLINE EXAM
-</Typography>
+                    variant="h6"
+                    sx={{ fontWeight: "bold" }}
+                >
+                    ONLINE EXAM
+                </Typography>
 
                 <Typography variant="caption" color="#B8CDE2">
                     Administration Panel
@@ -72,12 +86,15 @@ function AdminLayout() {
                             borderRadius: 2,
                             mb: 1,
                             color: "white",
+
                             "&.Mui-selected": {
                                 backgroundColor: "#2196F3",
                             },
+
                             "&.Mui-selected:hover": {
                                 backgroundColor: "#1976D2",
                             },
+
                             "&:hover": {
                                 backgroundColor: "#1D568A",
                             },
@@ -87,29 +104,18 @@ function AdminLayout() {
                     </ListItemButton>
                 ))}
             </List>
-
-            <Box sx={{ px: 2, mt: "auto" }}>
-                <Button
-                    fullWidth
-                    variant="outlined"
-                    onClick={handleLogout}
-                    sx={{
-                        color: "white",
-                        borderColor: "#B8CDE2",
-                        "&:hover": {
-                            borderColor: "white",
-                            backgroundColor: "#1D568A",
-                        },
-                    }}
-                >
-                    Logout
-                </Button>
-            </Box>
         </Box>
     );
 
     return (
-        <Box sx={{ display: "flex", minHeight: "100vh", backgroundColor: "#F4F6FA" }}>
+        <Box
+            sx={{
+                display: "flex",
+                minHeight: "100vh",
+                backgroundColor: "#F4F6FA",
+            }}
+        >
+            {/* TOP HEADER */}
             <AppBar
                 position="fixed"
                 sx={{
@@ -122,26 +128,64 @@ function AdminLayout() {
             >
                 <Toolbar>
                     <Button
-                        sx={{ display: { md: "none" }, mr: 2 }}
+                        sx={{
+                            display: { md: "none" },
+                            mr: 2,
+                        }}
                         onClick={() => setMobileOpen(!mobileOpen)}
                     >
                         Menu
                     </Button>
 
-                    <Typography sx={{ flexGrow: 1, fontWeight: 600 }}>
+                    <Typography
+                        sx={{
+                            flexGrow: 1,
+                            fontWeight: 600,
+                        }}
+                    >
                         Administration
                     </Typography>
 
-                    <Typography variant="body2">
-                        {username}
-                    </Typography>
+                    {/* ADMIN ICON */}
+                    <Tooltip title="Administrator">
+                        <IconButton color="primary">
+                            <ShieldOutlined />
+                        </IconButton>
+                    </Tooltip>
+
+                    {/* CHANGE PASSWORD ICON */}
+                    <Tooltip title="Change Password">
+                        <IconButton
+                            color="primary"
+                            onClick={() =>
+                                navigate("/admin/change-password")
+                            }
+                        >
+                            <KeyOutlined />
+                        </IconButton>
+                    </Tooltip>
+
+                    {/* LOGOUT ICON */}
+                    <Tooltip title="Logout">
+                        <IconButton
+                            color="error"
+                            onClick={handleLogout}
+                        >
+                            <LogoutOutlined />
+                        </IconButton>
+                    </Tooltip>
                 </Toolbar>
             </AppBar>
 
+            {/* SIDEBAR */}
             <Box
                 component="nav"
-                sx={{ width: { md: drawerWidth }, flexShrink: { md: 0 } }}
+                sx={{
+                    width: { md: drawerWidth },
+                    flexShrink: { md: 0 },
+                }}
             >
+                {/* MOBILE SIDEBAR */}
                 <Drawer
                     variant="temporary"
                     open={mobileOpen}
@@ -149,6 +193,7 @@ function AdminLayout() {
                     ModalProps={{ keepMounted: true }}
                     sx={{
                         display: { xs: "block", md: "none" },
+
                         "& .MuiDrawer-paper": {
                             width: drawerWidth,
                             border: 0,
@@ -158,11 +203,13 @@ function AdminLayout() {
                     {sidebarContent}
                 </Drawer>
 
+                {/* DESKTOP SIDEBAR */}
                 <Drawer
                     variant="permanent"
                     open
                     sx={{
                         display: { xs: "none", md: "block" },
+
                         "& .MuiDrawer-paper": {
                             width: drawerWidth,
                             border: 0,
@@ -174,11 +221,14 @@ function AdminLayout() {
                 </Drawer>
             </Box>
 
+            {/* MAIN CONTENT */}
             <Box
                 component="main"
                 sx={{
                     flexGrow: 1,
-                    width: { md: `calc(100% - ${drawerWidth}px)` },
+                    width: {
+                        md: `calc(100% - ${drawerWidth}px)`,
+                    },
                     p: { xs: 2, md: 3 },
                     mt: 8,
                 }}

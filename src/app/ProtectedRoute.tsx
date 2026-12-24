@@ -1,0 +1,31 @@
+
+import { Navigate, Outlet } from "react-router-dom";
+
+interface ProtectedRouteProps {
+    allowedRoles: string[];
+}
+
+function ProtectedRoute({ allowedRoles }: ProtectedRouteProps) {
+    const token = localStorage.getItem("token");
+    const role = localStorage.getItem("role");
+
+    if (!token) {
+        return <Navigate to="/login" replace />;
+    }
+
+    if (!role || !allowedRoles.includes(role)) {
+        if (role === "ADMIN") {
+            return <Navigate to="/admin/dashboard" replace />;
+        }
+
+        if (role === "STUDENT") {
+            return <Navigate to="/student/dashboard" replace />;
+        }
+
+        return <Navigate to="/login" replace />;
+    }
+
+    return <Outlet />;
+}
+
+export default ProtectedRoute;

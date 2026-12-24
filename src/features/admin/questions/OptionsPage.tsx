@@ -1,4 +1,3 @@
-
 import { useEffect, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 
@@ -19,9 +18,20 @@ import {
     Typography,
     FormControlLabel,
     Checkbox,
+    Chip,
+    Divider,
 } from "@mui/material";
 
-import { Add, Edit, Delete } from "@mui/icons-material";
+import {
+    Add,
+    Edit,
+    Delete,
+    CheckCircleOutlined,
+    CancelOutlined,
+    TuneOutlined,
+    HelpOutlined,
+    ListAltOutlined,
+} from "@mui/icons-material";
 import { useSnackbar } from "notistack";
 
 import optionService from "./optionService";
@@ -192,184 +202,559 @@ function OptionsPage() {
         (question) => question.id === selectedQuestionId
     );
 
+    const inputSx = {
+        "& .MuiOutlinedInput-root": {
+            borderRadius: 2,
+            background: "#FFFFFF",
+            transition: "all 0.2s ease",
+            "& fieldset": {
+                borderColor: "rgba(23,59,103,0.18)",
+            },
+            "&:hover fieldset": {
+                borderColor: "rgba(23,59,103,0.35)",
+            },
+            "&.Mui-focused": {
+                boxShadow: "0 0 0 3px rgba(23,59,103,0.10)",
+            },
+            "&.Mui-focused fieldset": {
+                borderColor: "#173B67",
+                borderWidth: 2,
+            },
+        },
+    };
+
     return (
-        <Box>
-            <Stack
-                direction="row"
+        <Box
+            sx={{
+                minHeight: "100vh",
+                position: "relative",
+                overflow: "hidden",
+                background:
+                    "radial-gradient(circle at 15% 20%, #1E3A5F 0%, #0B1B2B 45%, #060D14 100%)",
+                padding: { xs: 2, md: 4 },
+                "&::before": {
+                    content: '""',
+                    position: "absolute",
+                    width: 420,
+                    height: 420,
+                    borderRadius: "50%",
+                    background:
+                        "radial-gradient(circle, rgba(101,214,162,0.18) 0%, transparent 70%)",
+                    top: -160,
+                    right: -120,
+                    filter: "blur(20px)",
+                    pointerEvents: "none",
+                },
+                "&::after": {
+                    content: '""',
+                    position: "absolute",
+                    width: 340,
+                    height: 340,
+                    borderRadius: "50%",
+                    background:
+                        "radial-gradient(circle, rgba(59,130,246,0.20) 0%, transparent 70%)",
+                    bottom: -140,
+                    left: -100,
+                    filter: "blur(20px)",
+                    pointerEvents: "none",
+                },
+            }}
+        >
+            <Box
                 sx={{
-                    justifyContent: "space-between",
-                    alignItems: "center",
-                    mb: 3,
+                    position: "relative",
+                    zIndex: 1,
+                    maxWidth: 1200,
+                    mx: "auto",
                 }}
             >
-                <Box>
-                    <Typography variant="h5" sx={{ fontWeight: "bold" }}>
-                        Options Management
-                    </Typography>
-
-                    <Typography color="text.secondary">
-                        Manage answer options for examination questions
-                    </Typography>
-                </Box>
-
-                <Button
-                    variant="contained"
-                    startIcon={<Add />}
-                    onClick={handleOpenAdd}
-                    disabled={questions.length === 0}
+                {/* Header */}
+                <Stack
+                    direction={{ xs: "column", sm: "row" }}
+                    sx={{
+                        justifyContent: "space-between",
+                        alignItems: { xs: "flex-start", sm: "center" },
+                        gap: 2,
+                        mb: 3,
+                    }}
                 >
-                    Add Option
-                </Button>
-            </Stack>
-
-            <Card sx={{ mb: 3 }}>
-                <CardContent>
-                    <TextField
-                        label="Filter by Question"
-                        select
-                        fullWidth
-                        value={selectedQuestionId}
-                        onChange={(event) => {
-                            const value =
-                                event.target.value === ""
-                                    ? ""
-                                    : Number(event.target.value);
-
-                            setSelectedQuestionId(value);
-                        }}
-                    >
-                        <MenuItem value="">All Questions</MenuItem>
-
-                        {questions.map((question) => (
-                            <MenuItem key={question.id} value={question.id}>
-                                {question.questionText}
-                            </MenuItem>
-                        ))}
-                    </TextField>
-                </CardContent>
-            </Card>
-
-            {selectedQuestion && (
-                <Card sx={{ mb: 3 }}>
-                    <CardContent>
+                    <Box>
                         <Typography
-                            variant="subtitle2"
-                            color="primary"
-                        >
-                            Selected Question
-                        </Typography>
-
-                        <Typography sx={{ fontWeight: "bold", mt: 1 }}>
-                            {selectedQuestion.questionText}
-                        </Typography>
-
-                        <Typography
-                            variant="body2"
-                            color="text.secondary"
-                        >
-                            Marks: {selectedQuestion.marks}
-                        </Typography>
-                    </CardContent>
-                </Card>
-            )}
-
-            <Card>
-                <CardContent>
-                    <Typography variant="h6" sx={{ mb: 2 }}>
-                        All Options ({filteredOptions.length})
-                    </Typography>
-
-                    {loading ? (
-                        <Box
+                            variant="h5"
                             sx={{
-                                display: "flex",
-                                justifyContent: "center",
-                                p: 4,
+                                fontWeight: 800,
+                                color: "#FFFFFF",
+                                letterSpacing: -0.5,
                             }}
                         >
-                            <CircularProgress />
-                        </Box>
-                    ) : filteredOptions.length === 0 ? (
-                        <Typography color="text.secondary">
-                            No options found for this question.
+                            Options Management
                         </Typography>
-                    ) : (
-                        <Stack spacing={2}>
-                            {filteredOptions.map((option) => (
-                                <Box
-                                    key={option.id}
+
+                        <Typography
+                            sx={{
+                                color: "#B8CDE2",
+                                fontSize: 13.5,
+                                mt: 0.5,
+                            }}
+                        >
+                            Manage answer options for examination questions
+                        </Typography>
+                    </Box>
+
+                    <Button
+                        variant="contained"
+                        startIcon={<Add />}
+                        onClick={handleOpenAdd}
+                        disabled={questions.length === 0}
+                        sx={{
+                            borderRadius: 2,
+                            fontWeight: 700,
+                            textTransform: "none",
+                            px: 2.5,
+                            py: 1,
+                            background:
+                                "linear-gradient(135deg, #65D6A2 0%, #3BAF85 100%)",
+                            color: "#0B1B2B",
+                            boxShadow: "0 8px 24px rgba(101,214,162,0.30)",
+                            transition: "all 0.25s ease",
+                            "&:hover": {
+                                background:
+                                    "linear-gradient(135deg, #7EE8B5 0%, #4DC496 100%)",
+                                boxShadow:
+                                    "0 12px 30px rgba(101,214,162,0.40)",
+                                transform: "translateY(-1px)",
+                            },
+                            "&.Mui-disabled": {
+                                background: "rgba(101,214,162,0.2)",
+                                color: "rgba(11,27,43,0.5)",
+                            },
+                        }}
+                    >
+                        Add Option
+                    </Button>
+                </Stack>
+
+                {/* Filter by Question */}
+                <Card
+                    sx={{
+                        mb: 3,
+                        borderRadius: 3,
+                        background: "rgba(255,255,255,0.06)",
+                        backdropFilter: "blur(24px)",
+                        border: "1px solid rgba(255,255,255,0.12)",
+                        boxShadow:
+                            "0 24px 60px rgba(0,0,0,0.45), inset 0 1px 0 rgba(255,255,255,0.08)",
+                    }}
+                >
+                    <CardContent sx={{ p: { xs: 2, md: 2.5 } }}>
+                        <Stack
+                            direction="row"
+                            sx={{
+                                alignItems: "center",
+                                gap: 1.5,
+                                mb: 1.5,
+                            }}
+                        >
+                            <TuneOutlined
+                                sx={{ color: "#8CF0C4", fontSize: 20 }}
+                            />
+                            <Typography
+                                sx={{
+                                    fontWeight: 700,
+                                    color: "#FFFFFF",
+                                    fontSize: 14,
+                                }}
+                            >
+                                Filter Options
+                            </Typography>
+                        </Stack>
+
+                        <TextField
+                            label="Filter by Question"
+                            select
+                            fullWidth
+                            size="small"
+                            value={selectedQuestionId}
+                            onChange={(event) => {
+                                const value =
+                                    event.target.value === ""
+                                        ? ""
+                                        : Number(event.target.value);
+
+                                setSelectedQuestionId(value);
+                            }}
+                            sx={{
+                                "& .MuiOutlinedInput-root": {
+                                    borderRadius: 2,
+                                    background: "rgba(255,255,255,0.95)",
+                                    transition: "all 0.2s ease",
+                                    "& fieldset": {
+                                        borderColor: "rgba(23,59,103,0.18)",
+                                    },
+                                    "&:hover fieldset": {
+                                        borderColor: "rgba(23,59,103,0.35)",
+                                    },
+                                    "&.Mui-focused": {
+                                        boxShadow: "0 0 0 3px rgba(23,59,103,0.10)",
+                                    },
+                                    "&.Mui-focused fieldset": {
+                                        borderColor: "#173B67",
+                                        borderWidth: 2,
+                                    },
+                                },
+                            }}
+                        >
+                            <MenuItem value="">All Questions</MenuItem>
+
+                            {questions.map((question) => (
+                                <MenuItem key={question.id} value={question.id}>
+                                    {question.questionText}
+                                </MenuItem>
+                            ))}
+                        </TextField>
+                    </CardContent>
+                </Card>
+
+                {/* Selected Question Info */}
+                {selectedQuestion && (
+                    <Card
+                        sx={{
+                            mb: 3,
+                            borderRadius: 3,
+                            background:
+                                "linear-gradient(135deg, rgba(101,214,162,0.12), rgba(59,130,246,0.12))",
+                            backdropFilter: "blur(24px)",
+                            border: "1px solid rgba(101,214,162,0.25)",
+                            boxShadow:
+                                "0 24px 60px rgba(0,0,0,0.35), inset 0 1px 0 rgba(255,255,255,0.08)",
+                        }}
+                    >
+                        <CardContent sx={{ p: { xs: 2, md: 2.5 } }}>
+                            <Stack
+                                direction="row"
+                                sx={{
+                                    alignItems: "center",
+                                    gap: 1.2,
+                                    mb: 1,
+                                }}
+                            >
+                                <HelpOutlined
+                                    sx={{ color: "#8CF0C4", fontSize: 18 }}
+                                />
+                                <Typography
                                     sx={{
-                                        display: "flex",
-                                        justifyContent: "space-between",
-                                        alignItems: "center",
-                                        gap: 2,
-                                        p: 2,
-                                        border: "1px solid",
-                                        borderColor: "divider",
-                                        borderRadius: 2,
+                                        fontWeight: 700,
+                                        color: "#8CF0C4",
+                                        fontSize: 12,
+                                        textTransform: "uppercase",
+                                        letterSpacing: 0.8,
                                     }}
                                 >
-                                    <Box>
-                                        <Typography sx={{ fontWeight: "bold" }}>
-                                            Option {option.optionLabel}
-                                        </Typography>
+                                    Selected Question
+                                </Typography>
+                            </Stack>
 
-                                        <Typography sx={{ my: 0.5 }}>
-                                            {option.optionText}
-                                        </Typography>
+                            <Typography
+                                sx={{
+                                    fontWeight: 700,
+                                    color: "#FFFFFF",
+                                    fontSize: 14.5,
+                                    lineHeight: 1.5,
+                                    mt: 0.5,
+                                }}
+                            >
+                                {selectedQuestion.questionText}
+                            </Typography>
 
-                                        <Typography
-                                            variant="body2"
-                                            color="text.secondary"
-                                        >
-                                            Question: {option.question?.questionText}
-                                        </Typography>
+                            <Chip
+                                label={`Marks: ${selectedQuestion.marks}`}
+                                size="small"
+                                sx={{
+                                    mt: 1.5,
+                                    background: "rgba(101,214,162,0.16)",
+                                    color: "#8CF0C4",
+                                    fontWeight: 700,
+                                    fontSize: 11,
+                                    border: "1px solid rgba(101,214,162,0.35)",
+                                }}
+                            />
+                        </CardContent>
+                    </Card>
+                )}
 
-                                        <Typography
-                                            variant="body2"
-                                            color={
-                                                option.correctAnswer
-                                                    ? "success.main"
-                                                    : "text.secondary"
-                                            }
-                                        >
-                                            {option.correctAnswer
-                                                ? "Correct Answer"
-                                                : "Incorrect Answer"}
-                                        </Typography>
-                                    </Box>
+                {/* Options List */}
+                <Card
+                    sx={{
+                        borderRadius: 3,
+                        background: "rgba(255,255,255,0.06)",
+                        backdropFilter: "blur(24px)",
+                        border: "1px solid rgba(255,255,255,0.12)",
+                        boxShadow:
+                            "0 24px 60px rgba(0,0,0,0.45), inset 0 1px 0 rgba(255,255,255,0.08)",
+                    }}
+                >
+                    <CardContent sx={{ p: { xs: 2.5, md: 3.5 } }}>
+                        <Stack
+                            direction="row"
+                            sx={{
+                                justifyContent: "space-between",
+                                alignItems: "center",
+                                mb: 2.5,
+                            }}
+                        >
+                            <Typography
+                                variant="h6"
+                                sx={{
+                                    fontWeight: 700,
+                                    color: "#FFFFFF",
+                                    fontSize: 16,
+                                }}
+                            >
+                                All Options ({filteredOptions.length})
+                            </Typography>
 
-                                    <Stack direction="row">
-                                        <IconButton
-                                            color="primary"
-                                            onClick={() => handleEdit(option)}
-                                        >
-                                            <Edit />
-                                        </IconButton>
-
-                                        <IconButton
-                                            color="error"
-                                            onClick={() =>
-                                                handleDelete(option.id)
-                                            }
-                                        >
-                                            <Delete />
-                                        </IconButton>
-                                    </Stack>
-                                </Box>
-                            ))}
+                            <Chip
+                                label={`${filteredOptions.length} total`}
+                                size="small"
+                                sx={{
+                                    background: "rgba(101,214,162,0.16)",
+                                    color: "#8CF0C4",
+                                    fontWeight: 700,
+                                    fontSize: 11,
+                                    border: "1px solid rgba(101,214,162,0.35)",
+                                }}
+                            />
                         </Stack>
-                    )}
-                </CardContent>
-            </Card>
 
+                        <Divider
+                            sx={{
+                                mb: 2.5,
+                                borderColor: "rgba(255,255,255,0.08)",
+                            }}
+                        />
+
+                        {loading ? (
+                            <Box
+                                sx={{
+                                    display: "flex",
+                                    justifyContent: "center",
+                                    p: 4,
+                                }}
+                            >
+                                <CircularProgress sx={{ color: "#65D6A2" }} />
+                            </Box>
+                        ) : filteredOptions.length === 0 ? (
+                            <Box sx={{ textAlign: "center", py: 5 }}>
+                                <ListAltOutlined
+                                    sx={{
+                                        fontSize: 48,
+                                        color: "rgba(184,205,226,0.3)",
+                                        mb: 1.5,
+                                    }}
+                                />
+                                <Typography sx={{ color: "#B8CDE2", fontSize: 14 }}>
+                                    No options found for this question.
+                                </Typography>
+                            </Box>
+                        ) : (
+                            <Stack spacing={1.5}>
+                                {filteredOptions.map((option) => (
+                                    <Box
+                                        key={option.id}
+                                        sx={{
+                                            display: "flex",
+                                            justifyContent: "space-between",
+                                            alignItems: "center",
+                                            gap: 2,
+                                            p: 2,
+                                            borderRadius: 2,
+                                            background: "rgba(255,255,255,0.04)",
+                                            border: "1px solid rgba(255,255,255,0.08)",
+                                            transition: "all 0.25s ease",
+                                            "&:hover": {
+                                                background: "rgba(255,255,255,0.08)",
+                                                borderColor: option.correctAnswer
+                                                    ? "rgba(101,214,162,0.5)"
+                                                    : "rgba(255,122,122,0.4)",
+                                                transform: "translateX(4px)",
+                                            },
+                                        }}
+                                    >
+                                        <Stack
+                                            direction="row"
+                                            sx={{
+                                                alignItems: "center",
+                                                gap: 2,
+                                                flex: 1,
+                                                minWidth: 0,
+                                            }}
+                                        >
+                                            <Box
+                                                sx={{
+                                                    display: "flex",
+                                                    alignItems: "center",
+                                                    justifyContent: "center",
+                                                    width: 44,
+                                                    height: 44,
+                                                    borderRadius: 2,
+                                                    flexShrink: 0,
+                                                    fontWeight: 800,
+                                                    fontSize: 16,
+                                                    color: option.correctAnswer
+                                                        ? "#8CF0C4"
+                                                        : "#FF9A9A",
+                                                    background: option.correctAnswer
+                                                        ? "linear-gradient(135deg, rgba(101,214,162,0.25), rgba(59,130,246,0.25))"
+                                                        : "rgba(255,122,122,0.15)",
+                                                    border: option.correctAnswer
+                                                        ? "1px solid rgba(101,214,162,0.4)"
+                                                        : "1px solid rgba(255,122,122,0.3)",
+                                                }}
+                                            >
+                                                {option.optionLabel}
+                                            </Box>
+
+                                            <Box sx={{ minWidth: 0 }}>
+                                                <Typography
+                                                    sx={{
+                                                        fontWeight: 700,
+                                                        color: "#FFFFFF",
+                                                        fontSize: 14.5,
+                                                    }}
+                                                >
+                                                    Option {option.optionLabel}
+                                                </Typography>
+
+                                                <Typography
+                                                    sx={{
+                                                        color: "#C9DCEC",
+                                                        fontSize: 13,
+                                                        my: 0.5,
+                                                        lineHeight: 1.5,
+                                                    }}
+                                                >
+                                                    {option.optionText}
+                                                </Typography>
+
+                                                <Stack
+                                                    direction="row"
+                                                    sx={{
+                                                        flexWrap: "wrap",
+                                                        gap: 1.5,
+                                                        mt: 0.5,
+                                                        alignItems: "center",
+                                                    }}
+                                                >
+                                                    <Typography
+                                                        sx={{
+                                                            color: "#B8CDE2",
+                                                            fontSize: 12,
+                                                        }}
+                                                    >
+                                                        Question:{" "}
+                                                        {option.question?.questionText}
+                                                    </Typography>
+
+                                                    <Chip
+                                                        icon={
+                                                            option.correctAnswer ? (
+                                                                <CheckCircleOutlined
+                                                                    sx={{ fontSize: 14 }}
+                                                                />
+                                                            ) : (
+                                                                <CancelOutlined
+                                                                    sx={{ fontSize: 14 }}
+                                                                />
+                                                            )
+                                                        }
+                                                        label={
+                                                            option.correctAnswer
+                                                                ? "Correct Answer"
+                                                                : "Incorrect Answer"
+                                                        }
+                                                        size="small"
+                                                        sx={{
+                                                            fontWeight: 700,
+                                                            fontSize: 11,
+                                                            background: option.correctAnswer
+                                                                ? "rgba(101,214,162,0.16)"
+                                                                : "rgba(255,122,122,0.16)",
+                                                            color: option.correctAnswer
+                                                                ? "#8CF0C4"
+                                                                : "#FF9A9A",
+                                                            border: option.correctAnswer
+                                                                ? "1px solid rgba(101,214,162,0.35)"
+                                                                : "1px solid rgba(255,122,122,0.35)",
+                                                        }}
+                                                    />
+                                                </Stack>
+                                            </Box>
+                                        </Stack>
+
+                                        <Stack direction="row" sx={{ flexShrink: 0 }}>
+                                            <IconButton
+                                                color="primary"
+                                                onClick={() => handleEdit(option)}
+                                                sx={{
+                                                    color: "#8CF0C4",
+                                                    "&:hover": {
+                                                        background:
+                                                            "rgba(101,214,162,0.15)",
+                                                    },
+                                                }}
+                                            >
+                                                <Edit fontSize="small" />
+                                            </IconButton>
+
+                                            <IconButton
+                                                color="error"
+                                                onClick={() =>
+                                                    handleDelete(option.id)
+                                                }
+                                                sx={{
+                                                    color: "#FF7A7A",
+                                                    "&:hover": {
+                                                        background:
+                                                            "rgba(255,122,122,0.15)",
+                                                    },
+                                                }}
+                                            >
+                                                <Delete fontSize="small" />
+                                            </IconButton>
+                                        </Stack>
+                                    </Box>
+                                ))}
+                            </Stack>
+                        )}
+                    </CardContent>
+                </Card>
+            </Box>
+
+            {/* Dialog */}
             <Dialog
                 open={open}
                 onClose={() => !saving && setOpen(false)}
                 fullWidth
                 maxWidth="sm"
+                slotProps={{
+                    paper: {
+                        sx: {
+                            borderRadius: 3,
+                            background:
+                                "linear-gradient(180deg, #FFFFFF 0%, #F5F8FC 100%)",
+                            boxShadow: "0 24px 60px rgba(0,0,0,0.45)",
+                        },
+                    },
+                }}
             >
-                <DialogTitle>
+                <DialogTitle
+                    sx={{
+                        fontWeight: 800,
+                        color: "#0F2740",
+                        fontSize: 18,
+                        pb: 1,
+                    }}
+                >
                     {editingId !== null ? "Edit Option" : "Add Option"}
                 </DialogTitle>
 
@@ -389,6 +774,7 @@ function OptionsPage() {
                                     },
                                 })
                             }
+                            sx={inputSx}
                         >
                             {questions.map((question) => (
                                 <MenuItem
@@ -412,6 +798,7 @@ function OptionsPage() {
                                     optionLabel: event.target.value,
                                 })
                             }
+                            sx={inputSx}
                         />
 
                         <TextField
@@ -427,6 +814,7 @@ function OptionsPage() {
                                     optionText: event.target.value,
                                 })
                             }
+                            sx={inputSx}
                         />
 
                         <FormControlLabel
@@ -439,17 +827,40 @@ function OptionsPage() {
                                             correctAnswer: event.target.checked,
                                         })
                                     }
+                                    sx={{
+                                        color: "#5A7BA0",
+                                        "&.Mui-checked": {
+                                            color: "#173B67",
+                                        },
+                                    }}
                                 />
                             }
-                            label="This is the correct answer"
+                            label={
+                                <Typography
+                                    sx={{
+                                        fontWeight: 600,
+                                        fontSize: 13.5,
+                                        color: "#1F3A5F",
+                                    }}
+                                >
+                                    This is the correct answer
+                                </Typography>
+                            }
                         />
                     </Stack>
                 </DialogContent>
 
-                <DialogActions sx={{ p: 2 }}>
+                <DialogActions sx={{ p: 2.5, gap: 1 }}>
                     <Button
                         onClick={() => setOpen(false)}
                         disabled={saving}
+                        sx={{
+                            textTransform: "none",
+                            fontWeight: 600,
+                            color: "#5A7BA0",
+                            borderRadius: 2,
+                            px: 2,
+                        }}
                     >
                         Cancel
                     </Button>
@@ -458,6 +869,29 @@ function OptionsPage() {
                         variant="contained"
                         onClick={handleSave}
                         disabled={saving || questions.length === 0}
+                        sx={{
+                            borderRadius: 2,
+                            fontWeight: 700,
+                            textTransform: "none",
+                            px: 3,
+                            py: 0.8,
+                            background:
+                                "linear-gradient(135deg, #173B67 0%, #1F5A8C 100%)",
+                            boxShadow:
+                                "0 8px 24px rgba(23,59,103,0.30)",
+                            transition: "all 0.25s ease",
+                            "&:hover": {
+                                background:
+                                    "linear-gradient(135deg, #0F2740 0%, #173B67 100%)",
+                                boxShadow:
+                                    "0 12px 30px rgba(23,59,103,0.40)",
+                                transform: "translateY(-1px)",
+                            },
+                            "&.Mui-disabled": {
+                                background: "#B8CDE2",
+                                color: "#FFFFFF",
+                            },
+                        }}
                     >
                         {saving ? "Saving..." : "Save Option"}
                     </Button>

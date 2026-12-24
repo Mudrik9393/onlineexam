@@ -415,10 +415,32 @@ function StudentsPage() {
                                 sx={{
                                     background: "transparent",
                                     borderRadius: 2,
-                                    overflow: "hidden",
+                                    overflowX: "auto",
+                                    "&::-webkit-scrollbar": {
+                                        height: 8,
+                                    },
+                                    "&::-webkit-scrollbar-track": {
+                                        background: "rgba(255,255,255,0.04)",
+                                        borderRadius: 4,
+                                    },
+                                    "&::-webkit-scrollbar-thumb": {
+                                        background: "rgba(101,214,162,0.3)",
+                                        borderRadius: 4,
+                                    },
+                                    "&::-webkit-scrollbar-thumb:hover": {
+                                        background: "rgba(101,214,162,0.5)",
+                                    },
                                 }}
                             >
-                                <Table>
+                                <Table
+                                    sx={{
+                                        minWidth: 760,
+                                        "& .MuiTableCell-root": {
+                                            px: { xs: 1.5, md: 2 },
+                                            py: 1.4,
+                                        },
+                                    }}
+                                >
                                     <TableHead>
                                         <TableRow
                                             sx={{
@@ -443,6 +465,7 @@ function StudentsPage() {
                                                         textTransform:
                                                             "uppercase",
                                                         letterSpacing: 0.5,
+                                                        whiteSpace: "nowrap",
                                                         borderBottom:
                                                             "1px solid rgba(255,255,255,0.08)",
                                                     }}
@@ -512,6 +535,8 @@ function StudentsPage() {
                                                                     fontWeight: 600,
                                                                     color: "#FFFFFF",
                                                                     fontSize: 13.5,
+                                                                    whiteSpace:
+                                                                        "nowrap",
                                                                 }}
                                                             >
                                                                 {
@@ -525,6 +550,8 @@ function StudentsPage() {
                                                         sx={{
                                                             color: "#B8CDE2",
                                                             fontSize: 13,
+                                                            whiteSpace:
+                                                                "nowrap",
                                                         }}
                                                     >
                                                         {student.username}
@@ -534,6 +561,8 @@ function StudentsPage() {
                                                         sx={{
                                                             color: "#B8CDE2",
                                                             fontSize: 13,
+                                                            whiteSpace:
+                                                                "nowrap",
                                                         }}
                                                     >
                                                         {student.email}
@@ -587,6 +616,8 @@ function StudentsPage() {
                                                         sx={{
                                                             color: "#B8CDE2",
                                                             fontSize: 13,
+                                                            whiteSpace:
+                                                                "nowrap",
                                                         }}
                                                     >
                                                         {formatDate(

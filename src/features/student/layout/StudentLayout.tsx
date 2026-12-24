@@ -12,7 +12,15 @@ import {
     ListItemText,
     Toolbar,
     Typography,
+    IconButton,
+    Tooltip,
 } from "@mui/material";
+
+import {
+    SchoolOutlined,
+    KeyOutlined,
+    LogoutOutlined,
+} from "@mui/icons-material";
 
 import { Outlet, useNavigate, useLocation } from "react-router-dom";
 
@@ -31,14 +39,13 @@ function StudentLayout() {
 
     const [mobileOpen, setMobileOpen] = useState(false);
 
-    const username = localStorage.getItem("username") || "Student";
-
     const handleLogout = () => {
         localStorage.removeItem("token");
         localStorage.removeItem("username");
         localStorage.removeItem("role");
+        localStorage.removeItem("userId");
 
-        navigate("/login");
+        navigate("/login", { replace: true });
     };
 
     const sidebarContent = (
@@ -47,6 +54,8 @@ function StudentLayout() {
                 height: "100%",
                 backgroundColor: "#102A4C",
                 color: "white",
+                display: "flex",
+                flexDirection: "column",
             }}
         >
             <Box sx={{ p: 3 }}>
@@ -64,7 +73,7 @@ function StudentLayout() {
 
             <Divider sx={{ borderColor: "#34516F" }} />
 
-            <List sx={{ px: 2, py: 2 }}>
+            <List sx={{ px: 2, py: 2, flexGrow: 1 }}>
                 {menuItems.map((item) => (
                     <ListItemButton
                         key={item.path}
@@ -95,25 +104,6 @@ function StudentLayout() {
                     </ListItemButton>
                 ))}
             </List>
-
-            <Box sx={{ px: 2, mt: "auto" }}>
-                <Button
-                    fullWidth
-                    variant="outlined"
-                    onClick={handleLogout}
-                    sx={{
-                        color: "white",
-                        borderColor: "#B8CDE2",
-
-                        "&:hover": {
-                            borderColor: "white",
-                            backgroundColor: "#1D568A",
-                        },
-                    }}
-                >
-                    Logout
-                </Button>
-            </Box>
         </Box>
     );
 
@@ -125,6 +115,7 @@ function StudentLayout() {
                 backgroundColor: "#F4F6FA",
             }}
         >
+            {/* TOP HEADER */}
             <AppBar
                 position="fixed"
                 sx={{
@@ -137,22 +128,56 @@ function StudentLayout() {
             >
                 <Toolbar>
                     <Button
-                        sx={{ display: { md: "none" }, mr: 2 }}
+                        sx={{
+                            display: { md: "none" },
+                            mr: 2,
+                        }}
                         onClick={() => setMobileOpen(!mobileOpen)}
                     >
                         Menu
                     </Button>
 
-                    <Typography sx={{ flexGrow: 1, fontWeight: 600 }}>
+                    <Typography
+                        sx={{
+                            flexGrow: 1,
+                            fontWeight: 600,
+                        }}
+                    >
                         Student Portal
                     </Typography>
 
-                    <Typography variant="body2">
-                        {username}
-                    </Typography>
+                    {/* STUDENT ICON */}
+                    <Tooltip title="Student">
+                        <IconButton color="primary">
+                            <SchoolOutlined />
+                        </IconButton>
+                    </Tooltip>
+
+                    {/* CHANGE PASSWORD ICON */}
+                    <Tooltip title="Change Password">
+                        <IconButton
+                            color="primary"
+                            onClick={() =>
+                                navigate("/student/change-password")
+                            }
+                        >
+                            <KeyOutlined />
+                        </IconButton>
+                    </Tooltip>
+
+                    {/* LOGOUT ICON */}
+                    <Tooltip title="Logout">
+                        <IconButton
+                            color="error"
+                            onClick={handleLogout}
+                        >
+                            <LogoutOutlined />
+                        </IconButton>
+                    </Tooltip>
                 </Toolbar>
             </AppBar>
 
+            {/* SIDEBAR */}
             <Box
                 component="nav"
                 sx={{
@@ -160,6 +185,7 @@ function StudentLayout() {
                     flexShrink: { md: 0 },
                 }}
             >
+                {/* MOBILE SIDEBAR */}
                 <Drawer
                     variant="temporary"
                     open={mobileOpen}
@@ -177,6 +203,7 @@ function StudentLayout() {
                     {sidebarContent}
                 </Drawer>
 
+                {/* DESKTOP SIDEBAR */}
                 <Drawer
                     variant="permanent"
                     open
@@ -194,6 +221,7 @@ function StudentLayout() {
                 </Drawer>
             </Box>
 
+            {/* MAIN CONTENT */}
             <Box
                 component="main"
                 sx={{
