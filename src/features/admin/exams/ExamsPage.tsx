@@ -24,7 +24,6 @@ import {
     Edit,
     Delete,
     Quiz,
-    ScheduleOutlined,
     SubjectOutlined,
     AccessTimeOutlined,
     CalendarTodayOutlined,

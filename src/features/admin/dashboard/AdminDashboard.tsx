@@ -25,13 +25,13 @@ import { useSnackbar } from "notistack";
 import api from "../../../services/api";
 
 import subjectService from "../subjects/subjectService";
-import type { Subject } from "../subjects/subjectService";
+
 
 import examService from "../exams/examService";
 import type { Exam } from "../exams/examService";
 
 import questionService from "../questions/questionService";
-import type { Question } from "../questions/questionService";
+
 
 interface Student {
     id: number;
