@@ -166,6 +166,7 @@ function AvailableExams() {
         return matchesSearch && matchesStatus;
     });
 
+    // START EXAMINATION
     const handleStartExam = async (examId: number) => {
         if (!userId) {
             enqueueSnackbar("Tafadhali login tena.", {
@@ -212,17 +213,47 @@ function AvailableExams() {
             );
 
             navigate(`/student/exam/${newAttempt.id}/${examId}`);
+
         } catch (error: any) {
             console.error("Start examination error:", error);
 
-            const message =
-                error.response?.data?.message ||
-                error.response?.data ||
-                "Imeshindwa kuanzisha mtihani.";
+            const responseData = error?.response?.data;
 
-            enqueueSnackbar(String(message), {
+            let message = "Imeshindwa kuanzisha mtihani.";
+
+            if (
+                typeof responseData === "string" &&
+                responseData.trim()
+            ) {
+                message = responseData;
+            } else if (
+                responseData &&
+                typeof responseData === "object"
+            ) {
+                if (
+                    typeof responseData.message === "string" &&
+                    responseData.message.trim()
+                ) {
+                    message = responseData.message;
+                } else if (
+                    typeof responseData.error === "string" &&
+                    responseData.error.trim()
+                ) {
+                    message = responseData.error;
+                } else {
+                    message = JSON.stringify(responseData);
+                }
+            } else if (
+                typeof error?.message === "string" &&
+                error.message.trim()
+            ) {
+                message = error.message;
+            }
+
+            enqueueSnackbar(message, {
                 variant: "error",
             });
+
         } finally {
             setStartingExamId(null);
         }
@@ -236,18 +267,21 @@ function AvailableExams() {
                     color: "#8CF0C4",
                     border: "1px solid rgba(101,214,162,0.35)",
                 };
+
             case "In Progress":
                 return {
                     background: "rgba(59,130,246,0.16)",
                     color: "#93C5FD",
                     border: "1px solid rgba(59,130,246,0.35)",
                 };
+
             case "Completed":
                 return {
                     background: "rgba(148,163,184,0.16)",
                     color: "#CBD5E1",
                     border: "1px solid rgba(148,163,184,0.3)",
                 };
+
             case "Expired":
             case "Closed":
                 return {
@@ -255,6 +289,7 @@ function AvailableExams() {
                     color: "#FF9A9A",
                     border: "1px solid rgba(255,122,122,0.35)",
                 };
+
             default:
                 return {
                     background: "rgba(245,158,11,0.16)",
@@ -268,14 +303,19 @@ function AvailableExams() {
         switch (status) {
             case "In Progress":
                 return "Resume Examination";
+
             case "Completed":
                 return "Completed";
+
             case "Expired":
                 return "Expired";
+
             case "Closed":
                 return "Closed";
+
             case "Not Started":
                 return "Not Started";
+
             default:
                 return "Start Examination";
         }
@@ -290,6 +330,7 @@ function AvailableExams() {
                 background:
                     "radial-gradient(circle at 15% 20%, #1E3A5F 0%, #0B1B2B 45%, #060D14 100%)",
                 padding: { xs: 2.5, md: 4 },
+
                 "&::before": {
                     content: '""',
                     position: "absolute",
@@ -303,6 +344,7 @@ function AvailableExams() {
                     filter: "blur(30px)",
                     pointerEvents: "none",
                 },
+
                 "&::after": {
                     content: '""',
                     position: "absolute",
@@ -318,17 +360,34 @@ function AvailableExams() {
                 },
             }}
         >
-            <Box sx={{ position: "relative", zIndex: 1, maxWidth: 1400, mx: "auto" }}>
+            <Box
+                sx={{
+                    position: "relative",
+                    zIndex: 1,
+                    maxWidth: 1400,
+                    mx: "auto",
+                }}
+            >
                 {/* Page Heading */}
                 <Box sx={{ mb: 3.5 }}>
                     <Typography
                         variant="h5"
-                        sx={{ fontWeight: 800, color: "#FFFFFF", letterSpacing: -0.5 }}
+                        sx={{
+                            fontWeight: 800,
+                            color: "#FFFFFF",
+                            letterSpacing: -0.5,
+                        }}
                     >
                         Available Examinations
                     </Typography>
 
-                    <Typography sx={{ color: "#B8CDE2", fontSize: 13.5, mt: 0.5 }}>
+                    <Typography
+                        sx={{
+                            color: "#B8CDE2",
+                            fontSize: 13.5,
+                            mt: 0.5,
+                        }}
+                    >
                         Browse and manage your examination activities.
                     </Typography>
                 </Box>
@@ -348,10 +407,26 @@ function AvailableExams() {
                     <CardContent sx={{ p: { xs: 2, md: 2.5 } }}>
                         <Stack
                             direction="row"
-                            sx={{ alignItems: "center", gap: 1.5, mb: 1.5 }}
+                            sx={{
+                                alignItems: "center",
+                                gap: 1.5,
+                                mb: 1.5,
+                            }}
                         >
-                            <TuneOutlined sx={{ color: "#8CF0C4", fontSize: 20 }} />
-                            <Typography sx={{ fontWeight: 700, color: "#FFFFFF", fontSize: 14 }}>
+                            <TuneOutlined
+                                sx={{
+                                    color: "#8CF0C4",
+                                    fontSize: 20,
+                                }}
+                            />
+
+                            <Typography
+                                sx={{
+                                    fontWeight: 700,
+                                    color: "#FFFFFF",
+                                    fontSize: 14,
+                                }}
+                            >
                                 Search & Filter
                             </Typography>
                         </Stack>
@@ -363,15 +438,30 @@ function AvailableExams() {
                                     size="small"
                                     placeholder="Search examinations..."
                                     value={search}
-                                    onChange={(e) => setSearch(e.target.value)}
+                                    onChange={(e) =>
+                                        setSearch(e.target.value)
+                                    }
                                     sx={{
                                         "& .MuiOutlinedInput-root": {
                                             borderRadius: 2,
                                             background: "rgba(255,255,255,0.95)",
                                             transition: "all 0.2s ease",
-                                            "& fieldset": { borderColor: "rgba(23,59,103,0.18)" },
-                                            "&:hover fieldset": { borderColor: "rgba(23,59,103,0.35)" },
-                                            "&.Mui-focused": { boxShadow: "0 0 0 3px rgba(23,59,103,0.10)" },
+
+                                            "& fieldset": {
+                                                borderColor:
+                                                    "rgba(23,59,103,0.18)",
+                                            },
+
+                                            "&:hover fieldset": {
+                                                borderColor:
+                                                    "rgba(23,59,103,0.35)",
+                                            },
+
+                                            "&.Mui-focused": {
+                                                boxShadow:
+                                                    "0 0 0 3px rgba(23,59,103,0.10)",
+                                            },
+
                                             "&.Mui-focused fieldset": {
                                                 borderColor: "#173B67",
                                                 borderWidth: 2,
@@ -382,7 +472,12 @@ function AvailableExams() {
                                         input: {
                                             startAdornment: (
                                                 <InputAdornment position="start">
-                                                    <SearchOutlined sx={{ color: "#5A7BA0", fontSize: 18 }} />
+                                                    <SearchOutlined
+                                                        sx={{
+                                                            color: "#5A7BA0",
+                                                            fontSize: 18,
+                                                        }}
+                                                    />
                                                 </InputAdornment>
                                             ),
                                         },
@@ -397,15 +492,30 @@ function AvailableExams() {
                                     size="small"
                                     label="Filter by Status"
                                     value={statusFilter}
-                                    onChange={(e) => setStatusFilter(e.target.value)}
+                                    onChange={(e) =>
+                                        setStatusFilter(e.target.value)
+                                    }
                                     sx={{
                                         "& .MuiOutlinedInput-root": {
                                             borderRadius: 2,
                                             background: "rgba(255,255,255,0.95)",
                                             transition: "all 0.2s ease",
-                                            "& fieldset": { borderColor: "rgba(23,59,103,0.18)" },
-                                            "&:hover fieldset": { borderColor: "rgba(23,59,103,0.35)" },
-                                            "&.Mui-focused": { boxShadow: "0 0 0 3px rgba(23,59,103,0.10)" },
+
+                                            "& fieldset": {
+                                                borderColor:
+                                                    "rgba(23,59,103,0.18)",
+                                            },
+
+                                            "&:hover fieldset": {
+                                                borderColor:
+                                                    "rgba(23,59,103,0.35)",
+                                            },
+
+                                            "&.Mui-focused": {
+                                                boxShadow:
+                                                    "0 0 0 3px rgba(23,59,103,0.10)",
+                                            },
+
                                             "&.Mui-focused fieldset": {
                                                 borderColor: "#173B67",
                                                 borderWidth: 2,
@@ -428,7 +538,13 @@ function AvailableExams() {
 
                 {/* Loading */}
                 {loading && (
-                    <Box sx={{ display: "flex", justifyContent: "center", py: 6 }}>
+                    <Box
+                        sx={{
+                            display: "flex",
+                            justifyContent: "center",
+                            py: 6,
+                        }}
+                    >
                         <CircularProgress sx={{ color: "#65D6A2" }} />
                     </Box>
                 )}
@@ -439,37 +555,54 @@ function AvailableExams() {
                         {filteredExams.map((exam) => {
                             const status = getExamStatus(exam);
                             const questionCount = getQuestionCount(exam.id);
+
                             const canStart =
-                                status === "Available" || status === "In Progress";
-                            const chipStyles = getStatusChipStyles(status);
+                                status === "Available" ||
+                                status === "In Progress";
+
+                            const chipStyles =
+                                getStatusChipStyles(status);
 
                             return (
-                                <Grid key={exam.id} size={{ xs: 12, md: 6, lg: 4 }}>
+                                <Grid
+                                    key={exam.id}
+                                    size={{ xs: 12, md: 6, lg: 4 }}
+                                >
                                     <Card
                                         sx={{
                                             height: "100%",
                                             borderRadius: 3,
-                                            background: "rgba(255,255,255,0.06)",
+                                            background:
+                                                "rgba(255,255,255,0.06)",
                                             backdropFilter: "blur(24px)",
-                                            border: "1px solid rgba(255,255,255,0.12)",
+                                            border:
+                                                "1px solid rgba(255,255,255,0.12)",
                                             boxShadow:
                                                 "0 24px 60px rgba(0,0,0,0.45), inset 0 1px 0 rgba(255,255,255,0.08)",
                                             display: "flex",
                                             flexDirection: "column",
                                             transition: "all 0.25s ease",
+
                                             "&:hover": {
                                                 transform: "translateY(-3px)",
-                                                borderColor: "rgba(101,214,162,0.35)",
+                                                borderColor:
+                                                    "rgba(101,214,162,0.35)",
                                                 boxShadow:
                                                     "0 28px 68px rgba(0,0,0,0.5), 0 0 30px rgba(101,214,162,0.15)",
                                             },
                                         }}
                                     >
-                                        <CardContent sx={{ p: 3, flexGrow: 1 }}>
+                                        <CardContent
+                                            sx={{
+                                                p: 3,
+                                                flexGrow: 1,
+                                            }}
+                                        >
                                             <Box
                                                 sx={{
                                                     display: "flex",
-                                                    justifyContent: "space-between",
+                                                    justifyContent:
+                                                        "space-between",
                                                     alignItems: "center",
                                                     mb: 2,
                                                 }}
@@ -481,10 +614,12 @@ function AvailableExams() {
                                                         borderRadius: 2,
                                                         display: "flex",
                                                         alignItems: "center",
-                                                        justifyContent: "center",
+                                                        justifyContent:
+                                                            "center",
                                                         background:
                                                             "linear-gradient(135deg, rgba(101,214,162,0.25), rgba(59,130,246,0.25))",
-                                                        border: "1px solid rgba(255,255,255,0.15)",
+                                                        border:
+                                                            "1px solid rgba(255,255,255,0.15)",
                                                         color: "#65D6A2",
                                                     }}
                                                 >
@@ -522,7 +657,8 @@ function AvailableExams() {
                                                     lineHeight: 1.5,
                                                 }}
                                             >
-                                                {exam.description || "No description available."}
+                                                {exam.description ||
+                                                    "No description available."}
                                             </Typography>
 
                                             <Stack
@@ -535,28 +671,62 @@ function AvailableExams() {
                                             >
                                                 <Stack
                                                     direction="row"
-                                                    sx={{ alignItems: "center", gap: 0.6 }}
+                                                    sx={{
+                                                        alignItems: "center",
+                                                        gap: 0.6,
+                                                    }}
                                                 >
-                                                    <AccessTimeOutlined sx={{ fontSize: 16, color: "#8AA5BF" }} />
-                                                    <Typography sx={{ color: "#B8CDE2", fontSize: 12.5 }}>
+                                                    <AccessTimeOutlined
+                                                        sx={{
+                                                            fontSize: 16,
+                                                            color: "#8AA5BF",
+                                                        }}
+                                                    />
+
+                                                    <Typography
+                                                        sx={{
+                                                            color: "#B8CDE2",
+                                                            fontSize: 12.5,
+                                                        }}
+                                                    >
                                                         {exam.durationMinutes} Minutes
                                                     </Typography>
                                                 </Stack>
 
                                                 <Stack
                                                     direction="row"
-                                                    sx={{ alignItems: "center", gap: 0.6 }}
+                                                    sx={{
+                                                        alignItems: "center",
+                                                        gap: 0.6,
+                                                    }}
                                                 >
-                                                    <QuizOutlined sx={{ fontSize: 16, color: "#8AA5BF" }} />
-                                                    <Typography sx={{ color: "#B8CDE2", fontSize: 12.5 }}>
+                                                    <QuizOutlined
+                                                        sx={{
+                                                            fontSize: 16,
+                                                            color: "#8AA5BF",
+                                                        }}
+                                                    />
+
+                                                    <Typography
+                                                        sx={{
+                                                            color: "#B8CDE2",
+                                                            fontSize: 12.5,
+                                                        }}
+                                                    >
                                                         {questionCount} Questions
                                                     </Typography>
                                                 </Stack>
                                             </Stack>
 
-                                            <Typography sx={{ color: "#B8CDE2", fontSize: 12.5 }}>
+                                            <Typography
+                                                sx={{
+                                                    color: "#B8CDE2",
+                                                    fontSize: 12.5,
+                                                }}
+                                            >
                                                 Subject:{" "}
-                                                {exam.subject?.subjectName || "Not assigned"}
+                                                {exam.subject?.subjectName ||
+                                                    "Not assigned"}
                                             </Typography>
                                         </CardContent>
 
@@ -568,12 +738,17 @@ function AvailableExams() {
                                                     !canStart ||
                                                     startingExamId === exam.id
                                                 }
-                                                onClick={() => handleStartExam(exam.id)}
+                                                onClick={() =>
+                                                    handleStartExam(exam.id)
+                                                }
                                                 startIcon={
                                                     canStart &&
                                                     startingExamId !== exam.id ? (
                                                         <PlayArrowRounded
-                                                            sx={{ transition: "transform 0.25s ease" }}
+                                                            sx={{
+                                                                transition:
+                                                                    "transform 0.25s ease",
+                                                            }}
                                                         />
                                                     ) : undefined
                                                 }
@@ -583,28 +758,41 @@ function AvailableExams() {
                                                     fontWeight: 700,
                                                     fontSize: 13.5,
                                                     textTransform: "none",
+
                                                     background: canStart
                                                         ? "linear-gradient(135deg, #65D6A2 0%, #3BAF85 100%)"
                                                         : "rgba(255,255,255,0.08)",
-                                                    color: canStart ? "#0B1B2B" : "#8AA5BF",
+
+                                                    color: canStart
+                                                        ? "#0B1B2B"
+                                                        : "#8AA5BF",
+
                                                     boxShadow: canStart
                                                         ? "0 8px 24px rgba(101,214,162,0.30)"
                                                         : "none",
+
                                                     transition: "all 0.25s ease",
+
                                                     "&:hover": canStart
                                                         ? {
                                                               background:
                                                                   "linear-gradient(135deg, #7EE8B5 0%, #4DC496 100%)",
                                                               boxShadow:
                                                                   "0 12px 30px rgba(101,214,162,0.40)",
-                                                              transform: "translateY(-1px)",
-                                                              "& .MuiButton-startIcon svg": {
-                                                                  transform: "translateX(3px)",
-                                                              },
+                                                              transform:
+                                                                  "translateY(-1px)",
+
+                                                              "& .MuiButton-startIcon svg":
+                                                                  {
+                                                                      transform:
+                                                                          "translateX(3px)",
+                                                                  },
                                                           }
                                                         : undefined,
+
                                                     "&.Mui-disabled": {
-                                                        background: "rgba(255,255,255,0.08)",
+                                                        background:
+                                                            "rgba(255,255,255,0.08)",
                                                         color: "#8AA5BF",
                                                     },
                                                 }}
@@ -628,7 +816,12 @@ function AvailableExams() {
 
                 {/* Empty State */}
                 {!loading && filteredExams.length === 0 && (
-                    <Box sx={{ textAlign: "center", py: 6 }}>
+                    <Box
+                        sx={{
+                            textAlign: "center",
+                            py: 6,
+                        }}
+                    >
                         <MenuBookOutlined
                             sx={{
                                 fontSize: 52,
@@ -636,7 +829,13 @@ function AvailableExams() {
                                 mb: 1.5,
                             }}
                         />
-                        <Typography sx={{ color: "#B8CDE2", fontSize: 14 }}>
+
+                        <Typography
+                            sx={{
+                                color: "#B8CDE2",
+                                fontSize: 14,
+                            }}
+                        >
                             No examinations found.
                         </Typography>
                     </Box>
